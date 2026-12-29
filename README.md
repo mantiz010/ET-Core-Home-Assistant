@@ -43,3 +43,7 @@ For Marketplace installs, check **Settings → Updates** and restart Home Assist
 Version **0.4.7** packages the [stable ET-Core 0.4.6 integration](https://github.com/mantiz010/ET-Core/tree/v0.4.6/homeassistant/custom_components/etcore) for Marketplace. The Python code and dashboard are unchanged. This package updates the folder layout, manifest, icons and command help. The existing ESP32 firmware can stay in place.
 
 An isolated Home Assistant 2026.12.2 test checked a fresh installation, an upgrade from 0.4.6 and a restart using a simulated relay. Existing device and entity IDs were preserved.
+
+## Licence
+
+The ET-Core Home Assistant integration is available under the [MIT licence](LICENSE).
