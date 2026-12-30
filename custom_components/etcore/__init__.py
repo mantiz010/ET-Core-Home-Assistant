@@ -7,6 +7,7 @@ from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN
@@ -70,8 +71,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     return
             raise HomeAssistantError(f"ET-Core device {dev_id} is not known")
 
-        hass.services.async_register(
-            DOMAIN, "send_command", _send_command,
+        # Admins only: the payload goes to the device as it is, and that includes
+        # system commands such as a restart. Automations have no user and still work.
+        async_register_admin_service(
+            hass, DOMAIN, "send_command", _send_command,
             schema=vol.Schema({vol.Required("device_id"): cv.string, vol.Required("payload"): dict}),
         )
     return True

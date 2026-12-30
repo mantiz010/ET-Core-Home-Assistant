@@ -26,7 +26,7 @@
   "services": {
     "send_command": {
       "name": "Send command",
-      "description": "Send a command payload to an ET-Core device (encrypted, acknowledged, retried).",
+      "description": "Send a command payload to an ET-Core device (encrypted, acknowledged, retried). Only administrators can run this action directly; automations can use it too.",
       "fields": {
         "device_id": { "name": "Device id", "description": "The device's ET-Core id, e.g. relay4." },
         "payload": { "name": "Payload", "description": "Enter the command fields as a JSON object. To turn on a switch, set on to true." }

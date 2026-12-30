@@ -40,9 +40,13 @@ For Marketplace installs, check **Settings → Updates** and restart Home Assist
 
 ## Package details
 
-Version **0.4.7** packages the [stable ET-Core 0.4.6 integration](https://github.com/mantiz010/ET-Core/tree/v0.4.6/homeassistant/custom_components/etcore) for Marketplace. The Python code and dashboard are unchanged. This package updates the folder layout, manifest, icons and command help. The existing ESP32 firmware can stay in place.
+Version **0.4.8** is based on the [stable ET-Core 0.4.6 integration](https://github.com/mantiz010/ET-Core/tree/v0.4.6/homeassistant/custom_components/etcore). The existing ESP32 firmware can stay in place. Changes in 0.4.8:
 
-An isolated Home Assistant 2026.12.2 test checked a fresh installation, an upgrade from 0.4.6 and a restart using a simulated relay. Existing device and entity IDs were preserved.
+- The network key is hidden while you type it, and you can clear it in the settings. A mistyped key is rejected.
+- Only administrators can run the `etcore.send_command` action directly. Automations can still use it. Lights, switches, fans and the dashboard work as before for other users.
+- ET-Core can only be added once.
+
+An isolated Home Assistant 2026.12.2 test checked a fresh installation, an upgrade from 0.4.7 and a restart using a simulated relay. Existing device and entity IDs were preserved.
 
 ## Licence
 

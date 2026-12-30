@@ -6,6 +6,7 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
 from .const import CONF_PORT, CONF_PSK_HEX, DOMAIN, PORT
 
@@ -16,14 +17,20 @@ def _clean_psk(value: str | None) -> str:
 
 def _schema(psk: str, port: int) -> vol.Schema:
     return vol.Schema({
-        vol.Optional(CONF_PSK_HEX, default=psk): str,
+        # A suggestion, not a default: a default would put the old key back when the
+        # field is cleared.
+        vol.Optional(CONF_PSK_HEX, description={"suggested_value": psk}): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
         vol.Required(CONF_PORT, default=port): vol.All(vol.Coerce(int), vol.Range(min=1024, max=65535)),
     })
 
 
 def _validate(user_input: dict) -> tuple[dict, dict[str, str]]:
-    psk = _clean_psk(user_input.get(CONF_PSK_HEX))
-    if psk and len(psk) != 64:
+    entered = str(user_input.get(CONF_PSK_HEX) or "").strip()
+    psk = _clean_psk(entered)
+    # Only an empty field means "no encryption"; a mistyped key must not turn it off.
+    if entered and len(psk) != 64:
         return {}, {CONF_PSK_HEX: "invalid_psk"}
     return {CONF_PSK_HEX: psk, CONF_PORT: int(user_input.get(CONF_PORT) or PORT)}, {}
 
