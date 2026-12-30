@@ -11,14 +11,9 @@ from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, Tex
 from .const import CONF_PORT, CONF_PSK_HEX, DOMAIN, PORT
 
 
-def _clean_psk(value: str | None) -> str:
-    return re.sub(r"[^0-9a-fA-F]", "", str(value or "")).lower()
-
-
 def _schema(psk: str, port: int) -> vol.Schema:
     return vol.Schema({
-        # A suggestion, not a default: a default would put the old key back when the
-        # field is cleared.
+        # A default would restore the previous key when the field is cleared.
         vol.Optional(CONF_PSK_HEX, description={"suggested_value": psk}): TextSelector(
             TextSelectorConfig(type=TextSelectorType.PASSWORD)
         ),
@@ -27,12 +22,12 @@ def _schema(psk: str, port: int) -> vol.Schema:
 
 
 def _validate(user_input: dict) -> tuple[dict, dict[str, str]]:
-    entered = str(user_input.get(CONF_PSK_HEX) or "").strip()
-    psk = _clean_psk(entered)
-    # Only an empty field means "no encryption"; a mistyped key must not turn it off.
-    if entered and len(psk) != 64:
+    entered = user_input.get(CONF_PSK_HEX) or ""
+    psk = entered.strip()
+    # Only omission or an empty field may disable encryption.
+    if entered and not re.fullmatch(r"[0-9a-fA-F]{64}", psk):
         return {}, {CONF_PSK_HEX: "invalid_psk"}
-    return {CONF_PSK_HEX: psk, CONF_PORT: int(user_input.get(CONF_PORT) or PORT)}, {}
+    return {CONF_PSK_HEX: psk.lower(), CONF_PORT: int(user_input.get(CONF_PORT) or PORT)}, {}
 
 
 class EtCoreConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
