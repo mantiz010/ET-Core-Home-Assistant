@@ -14,13 +14,10 @@ This is the Home Assistant package for [ET-Core](https://github.com/mantiz010/ET
 
 ## Install from Home Assistant Marketplace
 
+1. Search for **ET-Core** under **Settings → Marketplace**. You’ll need an administrator account and Home Assistant **2026.11 or later**.
+2. Select **ET-Core**, choose **Install** and confirm the version. Restart Home Assistant if prompted.
+
 [![Open ET-Core in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mantiz010&repository=ET-Core-Home-Assistant&category=integration)
-
-Use the button above or follow these steps in Home Assistant 2026.11 or later.
-
-1. As an administrator, open **Settings → Marketplace → Add from link**. Connect GitHub if prompted.
-2. Enter `https://github.com/mantiz010/ET-Core-Home-Assistant` and select **Add**. Choose **Integration** if prompted.
-3. Open **ET-Core**, choose **Install** and confirm. Restart Home Assistant if prompted.
 
 For a manual installation, copy the [etcore folder](custom_components/etcore) into `/config/custom_components/` and restart Home Assistant. Check that the file is at `/config/custom_components/etcore/manifest.json`.
 
